@@ -1,0 +1,4 @@
+{
+  "private": true,
+  "scripts": {"test:ui": "echo 'UI uses prebuilt local CSS; no build required.'"}
+}
