@@ -32,4 +32,4 @@
         </div>
     </body>
 </html>
-<?php /**PATH C:\Users\Ridho\Downloads\APLIKASI PERMOHONAN 2026\GIS_CERTIFICATION_PORTAL_LARAVEL_FULL_RELEASE_20260716\vendor\laravel\framework\src\Illuminate\Foundation\Exceptions/views/minimal.blade.php ENDPATH**/ ?>
+<?php /**PATH C:\Users\Ridho\Downloads\APLIKASI PERMOHONAN 2026\GIS_CERTIFICATION_PORTAL_LARAVEL_FULL_RELEASE_20260716\vendor\laravel\framework\src\Illuminate\Foundation\Exceptions\views\minimal.blade.php ENDPATH**/ ?>

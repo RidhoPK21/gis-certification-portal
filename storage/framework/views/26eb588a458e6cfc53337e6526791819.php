@@ -7,4 +7,4 @@
 <footer class="public-footer"><div class="container flex justify-between wrap gap-1"><div><strong>PT Global Inspeksi Sertifikasi</strong><div class="small">Portal Permohonan Sertifikasi & Workflow Internal</div></div><div class="small">Dokumen dan data sensitif dilindungi dengan akses berbasis role.</div></div></footer>
 <?php $__env->stopSection(); ?>
 
-<?php echo $__env->make('layouts.guest', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\Users\Ridho\Downloads\APLIKASI PERMOHONAN 2026\GIS_CERTIFICATION_PORTAL_LARAVEL_FULL_RELEASE_20260716\resources\views/public/tracking.blade.php ENDPATH**/ ?>
+<?php echo $__env->make('layouts.guest', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\Users\Ridho\Downloads\APLIKASI PERMOHONAN 2026\GIS_CERTIFICATION_PORTAL_LARAVEL_FULL_RELEASE_20260716\resources\views\public\tracking.blade.php ENDPATH**/ ?>

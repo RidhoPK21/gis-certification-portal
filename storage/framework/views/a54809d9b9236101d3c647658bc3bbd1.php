@@ -1,0 +1,29 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="csrf-token" content="<?php echo e(csrf_token()); ?>"><title><?php echo $__env->yieldContent('title','Dashboard'); ?> - GIS Certification Portal</title><link rel="stylesheet" href="<?php echo e(asset('assets/app.css')); ?>"></head><body>
+<div class="app-shell"><aside class="sidebar" id="sidebar"><a class="brand" href="<?php echo e(route('dashboard')); ?>"><img class="brand-logo" src="<?php echo e(asset('assets/gis-logo.png')); ?>" alt="Logo GIS"><span>Certification Portal<small>PT Global Inspeksi Sertifikasi</small></span></a><nav class="sidebar-nav">
+<a href="<?php echo e(route('dashboard')); ?>" class="<?php echo e(request()->routeIs('dashboard')?'active':''); ?>"><span class="nav-icon">⌂</span>Dashboard</a>
+<?php if(auth()->user()->hasRole('client')): ?>
+<div class="sidebar-label">Permohonan</div><a href="<?php echo e(route('client.applications.schemes')); ?>" class="<?php echo e(request()->routeIs('client.applications.schemes')?'active':''); ?>"><span class="nav-icon">＋</span>Ajukan Baru</a><a href="<?php echo e(route('client.applications.index')); ?>" class="<?php echo e(request()->routeIs('client.applications.*')&&!request()->routeIs('client.applications.schemes')?'active':''); ?>"><span class="nav-icon">▤</span>Permohonan Saya</a><a href="<?php echo e(route('client.corrective-actions.index')); ?>" class="<?php echo e(request()->routeIs('client.corrective-actions.*')?'active':''); ?>"><span class="nav-icon">✓</span>Tindakan Koreksi</a>
+<?php endif; ?>
+<?php if(auth()->user()->hasRole(['admin_application','superadmin'])): ?>
+<div class="sidebar-label">Admin Permohonan</div><a href="<?php echo e(route('internal.applications.index')); ?>" class="<?php echo e(request()->routeIs('internal.applications.*')?'active':''); ?>"><span class="nav-icon">⌕</span>Review Permohonan</a>
+<?php endif; ?>
+<?php if(auth()->user()->hasRole(['finance','superadmin'])): ?>
+<div class="sidebar-label">Finance</div><a href="<?php echo e(route('finance.index')); ?>" class="<?php echo e(request()->routeIs('finance.*')?'active':''); ?>"><span class="nav-icon">Rp</span>Invoice & Pembayaran</a>
+<?php endif; ?>
+<?php if(auth()->user()->hasRole(['auditor','superadmin'])): ?>
+<div class="sidebar-label">Audit</div><a href="<?php echo e(route('audit.index')); ?>" class="<?php echo e(request()->routeIs('audit.*')?'active':''); ?>"><span class="nav-icon">◎</span>Audit & Temuan</a>
+<?php endif; ?>
+<?php if(auth()->user()->hasRole(['technical','superadmin'])): ?>
+<div class="sidebar-label">Tim Teknis</div><a href="<?php echo e(route('technical.index')); ?>" class="<?php echo e(request()->routeIs('technical.*')?'active':''); ?>"><span class="nav-icon">▣</span>Sertifikat</a>
+<?php endif; ?>
+<?php if(auth()->user()->hasRole('superadmin')): ?>
+<div class="sidebar-label">Superadmin</div><a href="<?php echo e(route('superadmin.schemes.index')); ?>" class="<?php echo e(request()->routeIs('superadmin.schemes.*')?'active':''); ?>"><span class="nav-icon">⚙</span>Skema & Form</a><a href="<?php echo e(route('superadmin.sni-products.index')); ?>" class="<?php echo e(request()->routeIs('superadmin.sni-products.*')?'active':''); ?>"><span class="nav-icon">SNI</span>Master Produk SNI</a><a href="<?php echo e(route('superadmin.users.index')); ?>" class="<?php echo e(request()->routeIs('superadmin.users.*')?'active':''); ?>"><span class="nav-icon">♙</span>User & Role</a><a href="<?php echo e(route('superadmin.audit-trail.index')); ?>" class="<?php echo e(request()->routeIs('superadmin.audit-trail.*')?'active':''); ?>"><span class="nav-icon">≡</span>Audit Trail</a>
+<?php endif; ?>
+<div class="sidebar-label">Akun</div><a href="<?php echo e(route('notifications.index')); ?>"><span class="nav-icon">●</span>Notifikasi</a><a href="<?php echo e(route('profile.edit')); ?>"><span class="nav-icon">◉</span>Profil</a>
+</nav></aside><main class="app-main"><header class="topbar"><button class="btn btn-light mobile-menu" type="button" onclick="document.getElementById('sidebar').classList.toggle('open')">☰ Menu</button><div><strong><?php echo $__env->yieldContent('topbar','Portal Sertifikasi'); ?></strong></div><div class="topbar-user"><strong><?php echo e(auth()->user()->name); ?></strong><small><?php echo e(auth()->user()->roles->pluck('name')->join(', ')); ?></small></div></header><div class="content">
+<?php if(session('success')): ?><div class="alert alert-success"><?php echo e(session('success')); ?></div><?php endif; ?>
+<?php if(session('warning')): ?><div class="alert alert-warning"><?php echo e(session('warning')); ?></div><?php endif; ?>
+<?php if($errors->any()): ?><div class="alert alert-danger"><strong>Periksa kembali data berikut:</strong><ul><?php $__currentLoopData = $errors->all(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $error): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><li><?php echo e($error); ?></li><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?></ul></div><?php endif; ?>
+<?php echo $__env->yieldContent('content'); ?></div></main></div>
+<script>document.addEventListener('click',function(e){const s=document.getElementById('sidebar');if(s&&s.classList.contains('open')&&!s.contains(e.target)&&!e.target.closest('.mobile-menu'))s.classList.remove('open')});</script><?php echo $__env->yieldPushContent('scripts'); ?></body></html>
+<?php /**PATH C:\Users\Ridho\Downloads\APLIKASI PERMOHONAN 2026\GIS_CERTIFICATION_PORTAL_LARAVEL_FULL_RELEASE_20260716\resources\views\layouts\app.blade.php ENDPATH**/ ?>
